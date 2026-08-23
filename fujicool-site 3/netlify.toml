@@ -1,0 +1,11 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+# Single-page app: send unknown routes to index.html so client-side
+# navigation works, without swallowing the /api/* function routes above it.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
